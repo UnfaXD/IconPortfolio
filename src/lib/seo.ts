@@ -6,10 +6,10 @@ export const siteUrl =
 
 export const defaultSeo = {
   title:
-    "Reconfort Daniel — Founder of Unfazed · Senior Software Engineer & UI/UX Designer",
+    "Reconfort Daniel — Product Engineer · Full-Stack TypeScript & UI/UX",
   shortTitle: "Reconfort Daniel",
   description:
-    "Founder of Unfazed and Senior Software Engineer & UI/UX Designer. Full-stack developer building scalable web apps, SaaS, and startup products. React, Next.js, Angular, system design. Hire for startups & tech teams. Based in Kigali, Rwanda.",
+    "Product engineer and UI/UX designer, founder of Unfazed. Full-stack TypeScript developer building scalable web apps, SaaS, and startup products. React, Next.js, Angular, system design. Hire for startups & tech teams. Based in Kigali, Rwanda.",
   keywords: [
     "Software Engineer Portfolio",
     "Senior Software Engineer",
@@ -52,7 +52,7 @@ export function buildPersonSchema() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: defaultSeo.author,
-    jobTitle: "Founder of Unfazed · Senior Software Engineer",
+    jobTitle: "Product Engineer · Senior Software Engineer",
     description: defaultSeo.description,
     url: siteUrl,
     image: absoluteUrl(defaultSeo.imagePath),
