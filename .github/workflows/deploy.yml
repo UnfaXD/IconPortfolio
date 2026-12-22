@@ -2,8 +2,7 @@ name: Deploy portfolio
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [production]
 
 permissions:
   contents: read
@@ -13,7 +12,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Only a merged staging -> production pull request may deploy. A direct or forced push stops here.
+  release-gate:
+    name: Require a merged staging pull request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Require a merged staging pull request
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            pr="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq ".[] | select(.merged_at != null and .base.ref == \"production\" and .head.ref == \"staging\" and .head.repo.full_name == \"$GITHUB_REPOSITORY\" and .merge_commit_sha == \"$GITHUB_SHA\") | .number" | head -n 1)"
+            if [ -n "$pr" ]; then echo "Deploying pull request #$pr"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::$GITHUB_SHA did not come from a merged staging -> production pull request; not deploying."
+          exit 1
+
   deploy:
+    needs: release-gate
     name: Build and deploy
     runs-on: [self-hosted, reconfort-portfolio]
     timeout-minutes: 15
